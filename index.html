@@ -45,7 +45,7 @@
     /* Header & Logo */
     .hero {
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
 
     .logo-wrap {
@@ -92,8 +92,62 @@
     .subtitle {
       font-size: 1.02rem;
       color: var(--text-soft);
-      max-width: 560px;
-      margin: 0 auto;
+      max-width: 600px;
+      margin: 0 auto 22px;
+    }
+
+    /* Country / Timezone Settings Bar */
+    .settings-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 28px rgba(7, 44, 82, 0.2);
+    }
+
+    .settings-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .country-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      border-radius: 12px;
+      padding: 8px 34px 8px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      background-image: linear-gradient(45deg, transparent 50%, #ffffff 50%),
+        linear-gradient(135deg, #ffffff 50%, transparent 50%);
+      background-position: calc(100% - 16px) calc(50% - 2px),
+        calc(100% - 11px) calc(50% - 2px);
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+
+    .country-select:hover,
+    .country-select:focus {
+      background-color: rgba(255, 255, 255, 0.26);
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .country-select option {
+      background: #0d3b66;
+      color: #ffffff;
     }
 
     /* Countdown Cards */
@@ -135,7 +189,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
 
     .event-title {
@@ -174,9 +228,15 @@
     }
 
     .event-meta {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       color: var(--text-soft);
       margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .event-local-time {
+      color: #ffffff;
+      font-weight: 700;
     }
 
     /* Timer Blocks */
@@ -219,6 +279,7 @@
       margin-top: 28px;
       font-size: 0.85rem;
       color: var(--text-soft);
+      line-height: 1.5;
     }
 
     @media (max-width: 540px) {
@@ -238,47 +299,121 @@
   <main class="container">
     <header class="hero">
       <div class="logo-wrap">
-        <!-- Place ChrismasLogo.jpeg in the same folder as index.html on GitHub -->
         <img src="ChrismasLogo.jpeg" alt="Cake SMP Christmas Logo" />
       </div>
       <div class="badge">Cake SMP • Winter Event Schedule</div>
       <h1>Cake SMP Christmas Countdowns</h1>
       <p class="subtitle">
-        Live timers locked to <strong>CET (UTC+1)</strong>. Upload <code>index.html</code> and
-        <code>ChrismasLogo.jpeg</code> to the root of your GitHub repository.
+        Pick your country below to see when each update drops in your local time. Official times
+        are scheduled in <strong>CET (UTC+1)</strong>.
       </p>
+
+      <div class="settings-bar">
+        <label class="settings-label" for="country-select">Your Country / Timezone:</label>
+        <select id="country-select" class="country-select"></select>
+      </div>
     </header>
 
     <section class="events-grid" id="events-container" aria-live="polite"></section>
 
-    <footer class="footer-note" id="local-clock-note"></footer>
+    <footer class="footer-note" id="clock-summary"></footer>
   </main>
 
   <script>
-    // Fixed CET (+01:00) ISO timestamps for December 2026
+    const COUNTRIES = [
+      { id: "auto", label: "Auto-Detect (My Device)", timeZone: null },
+      { id: "hr", label: "Croatia (CET)", timeZone: "Europe/Zagreb" },
+      { id: "de", label: "Germany (CET)", timeZone: "Europe/Berlin" },
+      { id: "fr", label: "France (CET)", timeZone: "Europe/Paris" },
+      { id: "it", label: "Italy (CET)", timeZone: "Europe/Rome" },
+      { id: "es", label: "Spain — Mainland (CET)", timeZone: "Europe/Madrid" },
+      { id: "se", label: "Sweden (CET)", timeZone: "Europe/Stockholm" },
+      { id: "pl", label: "Poland (CET)", timeZone: "Europe/Warsaw" },
+      { id: "nl", label: "Netherlands (CET)", timeZone: "Europe/Amsterdam" },
+      { id: "gb", label: "United Kingdom (GMT)", timeZone: "Europe/London" },
+      { id: "us-est", label: "United States — Eastern (EST)", timeZone: "America/New_York" },
+      { id: "us-cst", label: "United States — Central (CST)", timeZone: "America/Chicago" },
+      { id: "us-mst", label: "United States — Mountain (MST)", timeZone: "America/Denver" },
+      { id: "us-pst", label: "United States — Pacific (PST)", timeZone: "America/Los_Angeles" },
+      { id: "ca-est", label: "Canada — Eastern (EST)", timeZone: "America/Toronto" },
+      { id: "br", label: "Brazil — São Paulo (BRT)", timeZone: "America/Sao_Paulo" },
+      { id: "jp", label: "Japan (JST)", timeZone: "Asia/Tokyo" },
+      { id: "kr", label: "South Korea (KST)", timeZone: "Asia/Seoul" },
+      { id: "au-syd", label: "Australia — Sydney (AEDT)", timeZone: "Australia/Sydney" }
+    ];
+
     const EVENTS = [
       {
         id: "part-2-update",
         title: "Cake SMP Christmas Update Part 2",
         targetIso: "2026-12-13T20:00:00+01:00",
-        cetLabel: "Today, Dec 13, 2026 • 8:00 PM CET (20:00)"
+        cetText: "Dec 13, 2026 at 8:00 PM CET"
       },
       {
         id: "part-3-trailer",
         title: "Cake SMP Christmas Part 3 Trailer",
         targetIso: "2026-12-18T20:00:00+01:00",
-        cetLabel: "Dec 18, 2026 • 8:00 PM CET (20:00)"
+        cetText: "Dec 18, 2026 at 8:00 PM CET"
       },
       {
         id: "part-3-release",
         title: "Cake SMP Christmas Update Part 3 Release",
         targetIso: "2026-12-20T18:00:00+01:00",
-        cetLabel: "Dec 20, 2026 • 6:00 PM CET (18:00)"
+        cetText: "Dec 20, 2026 at 6:00 PM CET"
       }
     ];
 
+    const STORAGE_KEY = "cake_smp_selected_country";
+    const selectEl = document.getElementById("country-select");
     const container = document.getElementById("events-container");
-    const clockNote = document.getElementById("local-clock-note");
+    const summaryEl = document.getElementById("clock-summary");
+
+    function populateCountries() {
+      selectEl.innerHTML = COUNTRIES.map(
+        (c) => `<option value="${c.id}">${c.label}</option>`
+      ).join("");
+
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && COUNTRIES.some((c) => c.id === saved)) {
+        selectEl.value = saved;
+      } else {
+        selectEl.value = "auto";
+      }
+
+      selectEl.addEventListener("change", () => {
+        localStorage.setItem(STORAGE_KEY, selectEl.value);
+        updateAll();
+      });
+    }
+
+    function getActiveCountry() {
+      const chosen = COUNTRIES.find((c) => c.id === selectEl.value) || COUNTRIES[0];
+      const detectedZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Zagreb";
+      const timeZone = chosen.timeZone || detectedZone;
+      const label = chosen.id === "auto" ? `Auto (${timeZone})` : chosen.label;
+      return { ...chosen, timeZone, label };
+    }
+
+    function formatInZone(ms, timeZone) {
+      return new Intl.DateTimeFormat("en-US", {
+        timeZone,
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        timeZoneName: "short"
+      }).format(new Date(ms));
+    }
+
+    function formatClockInZone(ms, timeZone) {
+      return new Intl.DateTimeFormat("en-US", {
+        timeZone,
+        dateStyle: "medium",
+        timeStyle: "medium"
+      }).format(new Date(ms));
+    }
 
     function pad(num) {
       return String(num).padStart(2, "0");
@@ -295,13 +430,18 @@
     }
 
     function buildCards() {
-      container.innerHTML = EVENTS.map((ev) => `
+      container.innerHTML = EVENTS.map(
+        (ev) => `
         <article class="event-card" id="card-${ev.id}">
           <div class="card-top">
             <h2 class="event-title">${ev.title}</h2>
             <span class="status-pill" id="status-${ev.id}">Scheduled</span>
           </div>
-          <p class="event-meta">${ev.cetLabel}</p>
+          <p class="event-meta">
+            Your time: <span class="event-local-time" id="local-${ev.id}"></span>
+            <br />
+            Official time: ${ev.cetText}
+          </p>
           <div class="timer-grid">
             <div class="time-box">
               <div class="time-value" id="days-${ev.id}">00</div>
@@ -321,11 +461,13 @@
             </div>
           </div>
         </article>
-      `).join("");
+      `
+      ).join("");
     }
 
-    function updateCountdowns() {
+    function updateAll() {
       const now = Date.now();
+      const activeCountry = getActiveCountry();
       const nextEvent = EVENTS.find((ev) => Date.parse(ev.targetIso) > now);
 
       EVENTS.forEach((ev) => {
@@ -333,6 +475,10 @@
         const diff = targetMs - now;
         const { days, hours, minutes, seconds } = splitDuration(diff);
 
+        document.getElementById(`local-${ev.id}`).textContent = formatInZone(
+          targetMs,
+          activeCountry.timeZone
+        );
         document.getElementById(`days-${ev.id}`).textContent = pad(days);
         document.getElementById(`hours-${ev.id}`).textContent = pad(hours);
         document.getElementById(`minutes-${ev.id}`).textContent = pad(minutes);
@@ -360,18 +506,15 @@
         }
       });
 
-      const cetNow = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Europe/Berlin",
-        dateStyle: "medium",
-        timeStyle: "medium"
-      }).format(new Date(now));
-
-      clockNote.textContent = `Current CET Time: ${cetNow}`;
+      const selectedClock = formatClockInZone(now, activeCountry.timeZone);
+      const cetClock = formatClockInZone(now, "Europe/Berlin");
+      summaryEl.textContent = `${activeCountry.label}: ${selectedClock} • Official CET: ${cetClock}`;
     }
 
+    populateCountries();
     buildCards();
-    updateCountdowns();
-    setInterval(updateCountdowns, 250);
+    updateAll();
+    setInterval(updateAll, 250);
   </script>
 </body>
 </html>
