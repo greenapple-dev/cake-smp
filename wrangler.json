@@ -1,7 +1,0 @@
-{
- "name":"cake-smp",
- "main":"server/index.js",
- "compatibility_date":"2026-03-01",
- "assets":{"directory":"./client","binding":"ASSETS","html_handling":"none","run_worker_first":true},
- "d1_databases":[{"binding":"DB","database_name":"cake-smp-ideas","database_id":"REPLACE_WITH_D1_DATABASE_ID","migrations_dir":"drizzle"}]
-}
