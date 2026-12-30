@@ -1,1 +1,0 @@
-{"name":"cake-smp","private":true,"type":"module","scripts":{"test":"node --test test.mjs","dev":"wrangler d1 migrations apply DB --local && wrangler dev","deploy":"wrangler d1 migrations apply DB --remote && wrangler deploy"},"devDependencies":{"wrangler":"^4.0.0"}}
