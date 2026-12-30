@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#061932"><meta name="description" content="Custom crafting recipes, enchantments and item updates on Cake SMP."><title>Cake Wiki — Cake SMP</title><link rel="icon" href="./cs.webp"><link rel="preload" href="./DMSans_700Bold.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="./style.css?v=21"><script defer src="./site.js?v=21"></script><link rel="stylesheet" href="./wiki.css?v=22"><script defer src="./wiki.js?v=22"></script><link rel="stylesheet" href="./midnight.css?v=30"><link rel="stylesheet" href="./ideas.css"><script defer src="./ideas.js"></script></head>
+<body class="wiki">
+<header><div class="shell bar"><a class="brand" href="./" aria-label="Cake SMP home"><img id="brand-logo" src="./cs.webp" alt="" width="44" height="44"><span>Cake <b>SMP</b></span></a><nav aria-label="Main navigation"><a href="./" data-page="home">Home</a><a href="./events.html" data-page="events">Events</a><a href="./wiki.html" data-page="wiki">Cake Wiki</a><a href="./help.html" data-page="help">Help</a><a href="./support.html" data-page="support">Support</a></nav><a class="discord header-discord" href="https://discord.gg/Zzs35YtUt"><img src="./discord.webp" alt="" width="22" height="17"><span>Discord</span></a></div></header>
+<main>
+<section class="library shell">
+<div class="snow" aria-hidden="true"></div>
+<p class="eyebrow">CAKE SMP</p>
+<h1>Cake Wiki</h1>
+<p class="lead">Pick an item to see its recipe, ingredients and latest changes.<br><a class="idea-jump" href="#suggestions">Suggestion box ↓</a></p>
+<div class="shelf">
+<button data-item="mace"><small>Enchanted mace</small><span class="art"><img src="./items/mace.webp" alt=""></span><strong>Cake Smasher</strong><span>View recipe <b>→</b></span></button>
+<button data-item="golden"><small>Food</small><span class="art"><img src="./items/golden.webp" alt=""></span><strong>Golden Apple</strong><span>View recipe <b>→</b></span></button>
+<button data-item="web"><small>Block</small><span class="art"><img src="./items/web.webp" alt=""></span><strong>Cobweb</strong><span>View recipe <b>→</b></span></button>
+</div>
+</section>
+<section id="suggestions" class="shell" aria-labelledby="ideas-title">
+ <div class="idea-form">
+  <p class="eyebrow">COMMUNITY</p>
+  <h2 id="ideas-title">Suggestion box</h2>
+  <p>What would you add to Cake SMP?</p>
+  <form id="idea-form">
+   <textarea aria-label="Your suggestion" placeholder="Suggest a recipe, event or server change…" maxlength="500" required rows="4" aria-describedby="idea-note"></textarea>
+   <div class="idea-row"><small id="char-count">0 / 500</small><button class="primary">Continue to GitHub ↗</button></div>
+   <p id="idea-note">Review and publish on GitHub with your account. Your username will be visible. Leave out personal information.</p>
+   <p role="status" id="post-status"></p>
+  </form>
+ </div>
+ <div class="feed">
+  <div class="idea-row"><h3>Player suggestions</h3><a class="idea-jump" href="https://github.com/greenapple-dev/cake-smp/issues">View suggestions ↗</a></div>
+  <p id="feed-status" role="status">See what other players have suggested on GitHub.</p>
+  <ol id="ideas"></ol><button id="older" hidden>Show older suggestions ↓</button>
+ </div>
+</section>
+<section class="notes shell"><h2>Item updates</h2>
+<article><img src="./items/mace.webp" alt=""><div><h3>Cake Smasher</h3><p>Two enchantments have been reduced.</p><div class="changes"><span>Density <s>V</s> → <b>III</b></span><span>Breach <s>VI</s> → <b>II</b></span></div></div><button data-item="mace">Inspect item ↗</button></article>
+<article><span aria-hidden="true">❄</span><div><h3>Snowball Sword</h3><p>Find this diamond sword in the Christmas <code>/shop</code>.</p><p>Sharpness VI · Unbreaking III · Mending · Fire Aspect II</p></div><a href="./christmas-part-2.html">Christmas shop ↗</a></article>
+<h2>Christmas archive</h2>
+<div class="archive"><a href="./christmas-part-2.html">13 Dec · Part 2 <b>→</b></a><a href="./christmas-part-3-trailer.html">18 Dec · Trailer <b>→</b></a><a href="./christmas-part-3.html">20 Dec · Part 3 <b>→</b></a></div>
+</section>
+</main>
+<dialog aria-labelledby="itemName">
+<button class="exit" aria-label="Close recipe">×</button>
+<img class="spin" alt="">
+<div class="desk">
+<section class="craft">
+<h3 class="frostTitle">Crafting</h3>
+<div class="bench"><div><div class="grid" aria-label="Crafting grid"></div></div>
+<svg viewBox="0 0 42 30" aria-hidden="true"><path fill="#ffe395" d="M0 11H25V2H29V6H33V10H37V13H41V17H37V20H33V24H29V28H25V19H0Z"/></svg>
+<div class="result"></div></div>
+<h3 class="bagTitle">Inventory</h3><div class="bag"></div><div class="hotbar"></div>
+</section>
+<section class="info"><p class="eyebrow">❄ &nbsp; CAKE WIKI</p><div class="tooltip"><h2 id="itemName"></h2><div id="enchants"></div></div>
+<p id="method"></p><ul id="needs"></ul><div id="nerf"></div>
+<button class="again">↻ &nbsp; Replay crafting</button>
+</section></div></dialog>
+<footer class="shell"><span>© Cake SMP</span><span>playcakesmp.net</span><small class="site-credits">Christmas screenshots by the Cake SMP crew.<br>Unofficial Minecraft community site. Not approved by or associated with Mojang or Microsoft.</small></footer>
+</body></html>
