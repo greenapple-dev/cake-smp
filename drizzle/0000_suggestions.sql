@@ -1,5 +1,0 @@
-CREATE TABLE suggestions (
- id INTEGER PRIMARY KEY AUTOINCREMENT,
- message TEXT NOT NULL CHECK(length(message) BETWEEN 1 AND 500),
- created INTEGER NOT NULL DEFAULT (unixepoch())
-);
