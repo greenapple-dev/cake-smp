@@ -1,0 +1,46 @@
+.prem-link{display:flex;width:100%;gap:16px;align-items:center;padding:9px 16px 9px 9px;border-radius:16px;border:1px solid #abdfff70;background:linear-gradient(120deg,#153251ee,#2b567acc);backdrop-filter:blur(14px);box-shadow:0 12px 28px #02163033}
+.prem-link img{width:34%;aspect-ratio:16/9;border-radius:9px;object-fit:cover}
+.prem-link span{display:grid}.prem-link small,figcaption{font-size:10px;letter-spacing:.14em;color:#a6e3ff;font-weight:700}
+.prem-link strong{font:700 21px Manrope,sans-serif;letter-spacing:-.03em}.prem-link em{font-size:13px;font-style:normal;color:#ffdc91}.prem-link b{margin-left:auto;font-size:22px}
+.hero-actions .replay{padding-top:0}
+.mini{width:164px;border-radius:10px;margin-bottom:12px}
+.cinema{position:relative;isolation:isolate;min-height:calc(100svh - 83px);display:grid;align-items:center;padding:52px 0;overflow:hidden;background:#08192e}
+.cinema:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#06162cec,#0b203695),linear-gradient(0deg,#08192e,transparent 58%),url(/christmas-part-3-trailer-artwork.webp) center/cover;animation:glide 3s ease-out}
+.theater{display:grid;grid-template-columns:37% 58%;gap:5%;align-items:center;margin:clamp(42px,8vh,95px) 0}
+.theater section{animation:rise 1s .14s backwards}
+.theater h1{font-size:clamp(43px,5.25vw,80px);margin:14px 0;line-height:1.04}
+.theater h1 span{display:block;color:transparent;background:linear-gradient(#fff9dc,#ffbd54);background-clip:text}
+.theater time{color:#ebf6ff}
+#label{margin:28px 0 10px;color:#a6e3ff;font-weight:700}
+#clock{gap:7px;margin:0}#clock>div{padding:10px 0}#clock strong{font-size:clamp(24px,2.4vw,36px)}
+figure{margin:0;min-width:0;animation:rise 1.15s both}
+.screen{overflow:hidden;border-radius:20px;box-shadow:0 28px 65px #0007,0 0 0 1px #bdeaff60;background:black;aspect-ratio:16/9}
+.screen img,.screen video{display:block;width:100%;height:100%;object-fit:contain}
+.screen img{animation:glide 4s ease-out}
+figcaption,.next,#actions,.full{display:flex;align-items:center;gap:12px}
+figcaption,.next{justify-content:space-between}
+figcaption{margin-top:16px}
+.next{padding:22px 0;border-top:1px solid #aad9ff48;font-size:18px;flex-wrap:wrap}
+.next strong{font-size:15px;color:#ffdc91}
+#actions{flex-wrap:wrap}
+.full{border:1px solid #aad9ff77;padding:10px 14px;border-radius:12px}
+video:fullscreen{background:#000;object-fit:contain}
+@media(max-width:900px){
+.theater{display:flex;flex-direction:column;align-items:stretch;gap:26px;margin:26px 0}
+.theater section{display:contents}
+.theater h1 span{display:inline}
+.theater h1{margin:-16px 0;font-size:clamp(36px,9vw,54px)}
+figure{order:1}#label{order:2;margin:0 0 -16px}#actions,#clock{order:3}
+.cinema{padding:26px 0;min-height:auto}
+figcaption{font-size:9px;margin-top:12px}
+.mini{width:100%}
+}
+@media(max-width:720px){
+.prem-link{gap:10px;padding:7px 10px 7px 7px}.prem-link small{font-size:8px}.prem-link strong{font-size:17px}.prem-link em{font-size:12px}
+.world-inner{padding-top:26svh}
+}
+body.theater-mode{overflow:hidden}
+.theater-mode figure{animation:none}
+.theater-mode .screen{position:fixed;inset:0;z-index:90;width:100%;height:100dvh;border-radius:0}
+.theater-mode .cinema{z-index:100}
+.leave{position:fixed;top:15px;right:15px;z-index:110;background:#091831ce;border:1px solid #fff9;border-radius:20px;padding:8px 16px}

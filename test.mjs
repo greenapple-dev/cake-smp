@@ -1,0 +1,18 @@
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync,existsSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import worker from './server/index.js';
+const db=new DatabaseSync(':memory:');
+db.exec(readFileSync('drizzle/0000_suggestions.sql','utf8'));
+const env={DB:{prepare:q=>({bind:(...args)=>({first:()=>db.prepare(q).get(...args),all:()=>({results:db.prepare(q).all(...args)})})})},ASSETS:{fetch:req=>new Response(null,{status:existsSync('client'+new URL(req.url).pathname)?200:404})}};
+const run=(path,options)=>worker.fetch(new Request('https://example.org'+path,options),env);
+const post=message=>run('/api/suggestions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});
+for(const path of ['/','/wiki.html','/ideas.js','/ideas.css','/part3.mp4'])assert.equal((await run(path)).status,200);
+for(const message of ['  ','x'.repeat(501)])assert.equal((await post(message)).status,400);
+assert.equal((await post('Test idea')).status,201);
+assert.equal((await post('Test idea')).status,409);
+assert.equal((await (await run('/api/suggestions')).json()).items[0].message,'Test idea');
+for(let i=0;i<20;i++)await post('idea '+i);
+const first=await (await run('/api/suggestions')).json();
+assert.equal(first.more,true);
+assert.equal((await (await run('/api/suggestions?before='+first.items.at(-1).id)).json()).items.length,1);
