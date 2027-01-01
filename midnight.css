@@ -92,3 +92,18 @@ header .brand span b{color:inherit}
 @media(forced-colors:active){.hero-copy .world-title,.world-title span,.ny [data-unit],.ny-label,.connect strong,.hero-copy>.eyebrow,.sub>.eyebrow,h1,h2{color:CanvasText}}
 
 .connect .bedrock-port{display:block;color:#c5e7ff;font-size:14px;line-height:1.5}.bedrock-port b{color:#86e3ff;user-select:all;letter-spacing:.04em}
+header a.brand{gap:8px}
+header a.brand #brand-logo{border-radius:0;transform:scale(1.16);clip-path:polygon(8% 44%,11% 41%,10% 35%,17% 24%,32.5% 21.5%,35% 26%,39% 25.5%,42% 31%,45% 34.5%,52% 36.5%,52% 45%,43% 54.5%,39% 54%,39% 60%,51% 62%,52% 45%,60% 35%,86.4% 40%,86.4% 49.5%,84% 52.5%,87% 53.5%,87% 76%,77% 84%,51.5% 80%,51.5% 73%,43% 80%,17% 76%,17.5% 47%,14% 50%,10% 49%)}
+header a.brand span{display:inline-block;white-space:nowrap;font:700 clamp(15px,4vw,20px)/1.35 Montserrat,DM,sans-serif;letter-spacing:-.025em;padding:1px 2px;color:#99ddff}
+@supports (background-clip:text){
+header a.brand span{background:linear-gradient(112deg,#eefaff 2%,#9ce5ff 43%,#4faaff 98%);background-clip:text;color:transparent;-webkit-text-stroke:.35px transparent}
+}
+header a.brand span b{color:inherit;font-weight:inherit}
+@media(forced-colors:active){header a.brand span{background:none;color:LinkText}}
+body.intro-active .hero-copy #newsBtn{animation:none;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+.hero-copy #newsBtn{position:relative;overflow:hidden;isolation:isolate;animation:rise 1.35s 1.08s cubic-bezier(.2,.72,.2,1) both,newsPulse 3.2s 1.08s ease-in-out infinite}
+.hero-copy #newsBtn:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#ffb3b336 50%,transparent 70%);animation:newsSweep 4.8s 1.55s infinite both}
+@keyframes newsPulse{0%,100%{box-shadow:0 0 12px #ff123644,inset 0 0 4px #ff656544}50%{box-shadow:0 0 30px #ff153480,inset 0 0 22px #ff505088}}
+@keyframes newsSweep{0%{transform:translateX(-105%)}55%,100%{transform:translateX(105%)}}
+}
