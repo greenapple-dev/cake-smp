@@ -14,7 +14,16 @@
 @media(max-width:390px){.wiki .tooltip #itemName,.wiki #enchants{font-size:18px}}
 </style>
 
-</head>
+<style>
+footer .image-credit{flex:0 0 100%;text-align:center;font-size:15px;color:#c5cfdf}
+.image-credit strong{display:inline-block;font:700 19px/1.5 DM,sans-serif;color:#cf9aff;vertical-align:baseline}
+@supports(background-clip:text){
+.image-credit strong{background:linear-gradient(110deg,#b984ff,#f3d9ff,#cc85ff,#a990ff,#b984ff) 0% 50%/200% 100%;background-clip:text;color:transparent}
+@media(prefers-reduced-motion:no-preference){.image-credit strong{animation:lilithGlow 6s linear infinite}}
+@keyframes lilithGlow{to{background-position:200% 50%}}
+}
+@media(forced-colors:active){.image-credit strong{background:none;color:CanvasText}}
+</style></head>
 <body class="wiki">
 <header><div class="shell bar"><a class="brand" href="./" aria-label="Cake SMP home"><img id="brand-logo" src="./cs.webp" alt="" width="44" height="44"><span>Cake <b>SMP</b></span></a><nav aria-label="Main navigation"><a href="./" data-page="home">Home</a><a href="./events.html" data-page="events">Events</a><a href="./wiki.html" data-page="wiki">Cake Wiki</a><a href="./help.html" data-page="help">Help</a><a href="./support.html" data-page="support">Support</a></nav><a class="discord header-discord" href="https://discord.gg/Zzs35YtUt"><img src="./discord.webp" alt="" width="22" height="17"><span>Discord</span></a></div></header>
 <main>
@@ -52,5 +61,5 @@
 <p id="method"></p><ul id="needs"></ul><div id="nerf"></div>
 <button class="again">↻ &nbsp; Replay crafting</button>
 </section></div></dialog>
-<footer class="shell"><span>© Cake SMP</span><span>playcakesmp.net</span><small class="site-credits">Christmas screenshots by the Cake SMP crew.<br>Unofficial Minecraft community site. Not approved by or associated with Mojang or Microsoft.</small></footer>
+<footer class="shell"><span>© Cake SMP</span><span>playcakesmp.net</span><small class="site-credits">Christmas screenshots by the Cake SMP crew.<br>Unofficial Minecraft community site. Not approved by or associated with Mojang or Microsoft.</small><div class="image-credit">Image credit — <strong>Lilith</strong></div></footer>
 </body></html>
