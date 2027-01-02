@@ -15,14 +15,12 @@
 </style>
 
 <style>
-footer .image-credit{flex:0 0 100%;text-align:center;font-size:15px;color:#c5cfdf}
-.image-credit strong{display:inline-block;font:700 19px/1.5 DM,sans-serif;color:#cf9aff;vertical-align:baseline}
-@supports(background-clip:text){
-.image-credit strong{background:linear-gradient(110deg,#b984ff,#f3d9ff,#cc85ff,#a990ff,#b984ff) 0% 50%/200% 100%;background-clip:text;color:transparent}
-@media(prefers-reduced-motion:no-preference){.image-credit strong{animation:lilithGlow 6s linear infinite}}
+.notes .photoCredit{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:700 clamp(20px,3vw,25px)/1.4 DM,sans-serif;color:#dcecff;margin:14px 0 0}
+.photoCredit strong{font:700 clamp(32px,5vw,42px)/1.25 Montserrat,DM,sans-serif;letter-spacing:-.03em;color:#d9abff}
+@supports(background-clip:text){.photoCredit strong{background:linear-gradient(110deg,#b585ff,#f0cbff,#c785ff,#ad96ff,#b585ff) 0% 50%/200% 100%;background-clip:text;color:transparent}}
+@media(prefers-reduced-motion:no-preference){.photoCredit strong{animation:lilithGlow 6s linear infinite}}
 @keyframes lilithGlow{to{background-position:200% 50%}}
-}
-@media(forced-colors:active){.image-credit strong{background:none;color:CanvasText}}
+@media(forced-colors:active){.photoCredit strong{background:none;color:CanvasText}}
 </style></head>
 <body class="wiki">
 <header><div class="shell bar"><a class="brand" href="./" aria-label="Cake SMP home"><img id="brand-logo" src="./cs.webp" alt="" width="44" height="44"><span>Cake <b>SMP</b></span></a><nav aria-label="Main navigation"><a href="./" data-page="home">Home</a><a href="./events.html" data-page="events">Events</a><a href="./wiki.html" data-page="wiki">Cake Wiki</a><a href="./help.html" data-page="help">Help</a><a href="./support.html" data-page="support">Support</a></nav><a class="discord header-discord" href="https://discord.gg/Zzs35YtUt"><img src="./discord.webp" alt="" width="22" height="17"><span>Discord</span></a></div></header>
@@ -44,7 +42,7 @@ footer .image-credit{flex:0 0 100%;text-align:center;font-size:15px;color:#c5cfd
 <article><span aria-hidden="true">❄</span><div><h3>Snowball Sword</h3><p>Find this diamond sword in the Christmas <code>/shop</code>.</p><p class="sword-stats">Sharpness VI · Unbreaking III · Mending · Fire Aspect II</p></div><a href="./christmas-part-2.html">Christmas shop ↗</a></article>
 <h2>Christmas archive</h2>
 <div class="archive"><a href="./christmas-part-2.html">13 Dec · Part 2 <b>→</b></a><a href="./christmas-part-3-trailer.html">18 Dec · Trailer <b>→</b></a><a href="./christmas-part-3.html">20 Dec · Part 3 <b>→</b></a></div>
-</section>
+<h2>Credits</h2><p class="photoCredit">Image credit — <strong>Lilith</strong></p></section>
 </main>
 <dialog aria-labelledby="itemName">
 <button class="exit" aria-label="Close recipe">×</button>
@@ -61,5 +59,5 @@ footer .image-credit{flex:0 0 100%;text-align:center;font-size:15px;color:#c5cfd
 <p id="method"></p><ul id="needs"></ul><div id="nerf"></div>
 <button class="again">↻ &nbsp; Replay crafting</button>
 </section></div></dialog>
-<footer class="shell"><span>© Cake SMP</span><span>playcakesmp.net</span><small class="site-credits">Christmas screenshots by the Cake SMP crew.<br>Unofficial Minecraft community site. Not approved by or associated with Mojang or Microsoft.</small><div class="image-credit">Image credit — <strong>Lilith</strong></div></footer>
+<footer class="shell"><span>© Cake SMP</span><span>playcakesmp.net</span><small class="site-credits">Christmas screenshots by the Cake SMP crew.<br>Unofficial Minecraft community site. Not approved by or associated with Mojang or Microsoft.</small></footer>
 </body></html>
